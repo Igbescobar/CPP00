@@ -6,23 +6,25 @@
 class Contact
 {
   public:
+	typedef const std::string &StringRef;
+	typedef std::size_t Index;
+
 	Contact();
-	Contact(const std::string &name, const std::string &lastName,
-		const std::string &nickName, const std::string &number,
-		const std::string &secret);
+	Contact(StringRef name, StringRef lastName, StringRef nickName,
+		StringRef number, StringRef secret);
 
-	const std::string &getName() const;
-	const std::string &getLastName() const;
-	const std::string &getNickName() const;
-	const std::string &getSecret() const;
-	const std::string &getPhoneNumber() const;
+	StringRef getName() const;
+	StringRef getLastName() const;
+	StringRef getNickName() const;
+	StringRef getSecret() const;
+	StringRef getPhoneNumber() const;
 
-	void printSummary(std::size_t index) const;
+	void printSummary(Index index) const;
 	void printDetails() const;
 
   private:
-	bool isValid(const std::string &s);
-	bool isValidPhoneNumber(const std::string &s);
+	bool isValid(StringRef s);
+	bool isValidPhoneNumber(StringRef s);
 
 	std::string _name;
 	std::string _lastName;

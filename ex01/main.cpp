@@ -28,6 +28,17 @@ static bool	readNonEmptyLine(const char *prompt, std::string &dst)
 		std::cout << "Error: Empty fields are not allowed. Contact not saved\n";
 		return (false);
 	}
+	if (std::string(prompt) == "Enter contact's phone number: ")
+	{
+		for (size_t i = 0; i < dst.length(); ++i)
+		{
+			if (!std::isdigit(dst[i]))
+			{
+				std::cout << "Error: Phone must be a number. Contact not saved\n";
+				return (false);
+			}
+		}
+	}
 	return (true);
 }
 
@@ -44,16 +55,9 @@ static void	addCommand(PhoneBook &phonebook)
 		return ;
 	if (!readNonEmptyLine("Enter contact's darkest secret: ", secret))
 		return ;
-	try
-	{
-		Contact c(first, last, nick, phone, secret);
-		phonebook.add(c);
-		std::cout << "Contact added!\n";
-	}
-	catch (const std::exception &e)
-	{
-		std::cout << "Error: " << e.what() << "\n";
-	}
+	Contact c(first, last, nick, phone, secret);
+	phonebook.add(c);
+	std::cout << "Contact added!\n";
 }
 
 static void	searchCommand(PhoneBook &phonebook)

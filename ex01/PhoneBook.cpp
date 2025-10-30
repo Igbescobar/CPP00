@@ -14,12 +14,12 @@ void PhoneBook::add(const Contact &c)
 		_count += 1;
 }
 
-std::size_t PhoneBook::getSize() const
+PhoneBook::Index PhoneBook::getSize() const
 {
 	return (_count);
 }
 
-bool PhoneBook::tryGet(std::size_t idx, Contact &out) const
+bool PhoneBook::tryGet(Index idx, Contact &out) const
 {
 	if (idx >= _count)
 		return (false);
@@ -35,8 +35,6 @@ void PhoneBook::printTable() const
 				<< "|" << std::setw(10) << "Nickname"
 				<< "|\n";
 
-	for (std::size_t i = 0; i < _count; ++i)
-	{
+	for (Index i = 0; i < _count; ++i)
 		_contacts[i].printSummary(i);
-	}
 }

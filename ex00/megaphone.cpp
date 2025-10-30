@@ -1,37 +1,32 @@
 #include <iostream>
+#include <string>
 
-using namespace	std;
-
-string	toUpperCase(string fname)
+std::string toUpperCase(std::string fname)
 {
-	string	input_text;
-
-	input_text = fname;
-	transform(input_text.begin(), input_text.end(), input_text.begin(),
-		::toupper);
-	return (input_text);
+	for (size_t i = 0; i < fname.length(); i++)
+		fname[i] = std::toupper(fname[i]);
+	return (fname);
 }
 
-string	trim(string str)
+std::string trim(std::string str)
 {
 	size_t	start;
 	size_t	end;
 
 	start = str.find_first_not_of(" \t\n\r\f\v");
 	end = str.find_last_not_of(" \t\n\r\f\v");
-	if (start == string::npos)
+	if (start == std::string::npos)
 		return ("");
 	return (str.substr(start, end - start + 1));
 }
 
 int	main(int argc, char **argv)
 {
-	string	combined_string;
-	string	trimmed;
-
+	std::string combined_string;
+	std::string trimmed;
 	if (argc == 1)
 	{
-		cout << "* LOUD AND UNBEREABLE FEEDBACK NOISE *";
+		std::cout << "* LOUD AND UNBEREABLE FEEDBACK NOISE *" << std::endl;
 		return (0);
 	}
 	combined_string = "";
@@ -45,6 +40,6 @@ int	main(int argc, char **argv)
 				combined_string += " ";
 		}
 	}
-	cout << toUpperCase(combined_string) << endl;
+	std::cout << toUpperCase(combined_string) << std::endl;
 	return (0);
 }

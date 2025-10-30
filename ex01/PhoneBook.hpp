@@ -6,18 +6,19 @@
 class PhoneBook
 {
   public:
+	typedef std::size_t Index;
 	PhoneBook();
 
 	void add(const Contact &c);
-	std::size_t getSize() const;
-	bool tryGet(std::size_t idx, Contact &out) const;
+	Index getSize() const;
+	bool tryGet(Index idx, Contact &out) const;
 
 	void printTable() const;
 
   private:
 	Contact _contacts[8];
-	std::size_t _next;
-	std::size_t _count;
+	Index _next;
+	Index _count;
 };
 
 #endif
